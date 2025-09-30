@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - VideoHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-play-circle"></i> VideoHub Admin</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Back to Website
+                </a>
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" onclick="showSection('upload')">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Video</span>
+                </div>
+                <div class="menu-item" onclick="showSection('manage')">
+                    <i class="fas fa-video"></i>
+                    <span>Manage Videos</span>
+                </div>
+                <div class="menu-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </div>
+                <div class="menu-item" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                    <p>Welcome to your video management dashboard</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalVideos">6</h3>
+                            <p>Total Videos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalViews">12.7M</h3>
+                            <p>Total Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">45.2K</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgWatchTime">8:42</h3>
+                            <p>Avg Watch Time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-upload text-success"></i>
+                                <div class="activity-info">
+                                    <p><strong>New video uploaded:</strong> "Beautiful Nature Documentary"</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-eye text-info"></i>
+                                <div class="activity-info">
+                                    <p><strong>Video reached 1M views:</strong> "Sports Championship Final"</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-edit text-warning"></i>
+                                <div class="activity-info">
+                                    <p><strong>Video updated:</strong> "Cooking Masterclass"</p>
+                                    <span class="activity-time">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats">
+                        <h3>Quick Stats</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Video Performance Chart</p>
+                            <small>Chart functionality would be implemented with Chart.js or similar library</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Video Section -->
+            <section id="upload" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-upload"></i> Upload New Video</h2>
+                    <p>Add a new video to your collection</p>
+                </div>
+
+                <div class="upload-container">
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-group">
+                            <label for="videoTitle">Video Title *</label>
+                            <input type="text" id="videoTitle" name="title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="videoDescription">Description *</label>
+                            <textarea id="videoDescription" name="description" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="videoCategory">Category *</label>
+                                <select id="videoCategory" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="entertainment">Entertainment</option>
+                                    <option value="education">Education</option>
+                                    <option value="music">Music</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="news">News</option>
+                                    <option value="gaming">Gaming</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="videoTags">Tags</label>
+                                <input type="text" id="videoTags" name="tags" placeholder="Enter tags separated by commas">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="videoFile">Video File *</label>
+                            <div class="file-upload-area" id="videoFileArea">
+                                <input type="file" id="videoFile" name="video" accept="video/*" required>
+                                <div class="file-upload-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag and drop your video file here or <strong>click to browse</strong></p>
+                                    <p class="file-info">Supported formats: MP4, AVI, MOV, WMV (Max size: 500MB)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="thumbnailFile">Thumbnail Image</label>
+                            <div class="file-upload-area" id="thumbnailFileArea">
+                                <input type="file" id="thumbnailFile" name="thumbnail" accept="image/*">
+                                <div class="file-upload-content">
+                                    <i class="fas fa-image"></i>
+                                    <p>Upload a custom thumbnail or one will be generated automatically</p>
+                                    <p class="file-info">Supported formats: JPG, PNG, GIF (Max size: 5MB)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Upload Video
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-header">
+                            <h3>Uploading Video...</h3>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="progressStatus">Preparing upload...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Videos Section -->
+            <section id="manage" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-video"></i> Manage Videos</h2>
+                    <p>View and manage all your uploaded videos</p>
+                </div>
+
+                <div class="manage-controls">
+                    <div class="search-filter">
+                        <input type="text" id="manageSearch" placeholder="Search videos...">
+                        <select id="manageCategory">
+                            <option value="">All Categories</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="education">Education</option>
+                            <option value="music">Music</option>
+                            <option value="sports">Sports</option>
+                            <option value="news">News</option>
+                            <option value="gaming">Gaming</option>
+                        </select>
+                    </div>
+                    <div class="bulk-actions">
+                        <button class="btn btn-danger" onclick="bulkDelete()">
+                            <i class="fas fa-trash"></i> Delete Selected
+                        </button>
+                    </div>
+                </div>
+
+                <div class="videos-table">
+                    <table id="videosTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                                <th>Thumbnail</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Views</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="videosTableBody">
+                            <!-- Videos will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Analytics</h2>
+                    <p>View detailed analytics and performance metrics</p>
+                </div>
+
+                <div class="analytics-content">
+                    <div class="analytics-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Analytics Dashboard</h3>
+                        <p>This section would contain detailed analytics including:</p>
+                        <ul>
+                            <li>Video performance metrics</li>
+                            <li>Viewer engagement data</li>
+                            <li>Popular content analysis</li>
+                            <li>Revenue and monetization stats</li>
+                            <li>Audience demographics</li>
+                        </ul>
+                        <p><em>Integration with analytics services like Google Analytics would be implemented here.</em></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    <p>Configure your video platform settings</p>
+                </div>
+
+                <div class="settings-content">
+                    <div class="settings-group">
+                        <h3>General Settings</h3>
+                        <div class="setting-item">
+                            <label>Site Title</label>
+                            <input type="text" value="VideoHub" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Site Description</label>
+                            <textarea class="setting-input">Your premier destination for video content</textarea>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Upload Settings</h3>
+                        <div class="setting-item">
+                            <label>Maximum File Size (MB)</label>
+                            <input type="number" value="500" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Allowed Video Formats</label>
+                            <input type="text" value="mp4,avi,mov,wmv" class="setting-input">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Display Settings</h3>
+                        <div class="setting-item">
+                            <label>Videos Per Page</label>
+                            <input type="number" value="6" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Default View Mode</label>
+                            <select class="setting-input">
+                                <option value="grid">Grid View</option>
+                                <option value="list">List View</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn-primary">Save Settings</button>
+                        <button class="btn btn-secondary">Reset to Default</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>
